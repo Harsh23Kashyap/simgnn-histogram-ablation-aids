@@ -1,0 +1,11 @@
+{"step": "labels-v1", "event": "start", "args": ["make_labels.py", "labels-v1", "--workers", "12"], "at": "2026-12-01T23:12:01+0530"}
+{"step": "labels-v1", "event": "end", "returncode": 0, "timed_out": false, "seconds": 2036.907, "at": "2026-12-01T23:45:58+0530"}
+{"step": "labels-check", "pairs": 2700, "timeouts": 73, "at": "2026-12-01T23:45:58+0530"}
+{"step": "train-v1-s0", "event": "start", "args": ["train_eval.py", "labels-v1", "train-v1-s0", "--seeds", "0"], "at": "2026-12-01T23:45:58+0530"}
+{"step": "train-v1-s1", "event": "start", "args": ["train_eval.py", "labels-v1", "train-v1-s1", "--seeds", "1"], "at": "2026-12-01T23:45:58+0530"}
+{"step": "train-v1-s2", "event": "start", "args": ["train_eval.py", "labels-v1", "train-v1-s2", "--seeds", "2"], "at": "2026-12-01T23:45:58+0530"}
+{"step": "train-v1-s2", "event": "end", "returncode": 0, "timed_out": false, "seconds": 1209.027, "at": "2026-12-02T00:06:07+0530"}
+{"step": "train-v1-s0", "event": "end", "returncode": 0, "timed_out": false, "seconds": 1219.297, "at": "2026-12-02T00:06:17+0530"}
+{"step": "train-v1-s1", "event": "end", "returncode": 0, "timed_out": false, "seconds": 1223.903, "at": "2026-12-02T00:06:22+0530"}
+{"step": "ordering-check", "seeds_mean_worst": 1, "of": 3, "val_mse": {"0:full": 0.014471271443387817, "0:s1": 0.005979987522555269, "0:mean": 0.008616207658724461, "1:full": 0.004337409887197347, "1:s1": 0.005168267574108585, "1:mean": 0.0070406705170316, "2:full": 0.005086707749205195, "2:s1": 0.014528177674734329, "2:mean": 0.008655389110668496}, "at": "2026-12-02T00:06:22+0530"}
+{"step": "stop", "reason": "SimpleMean not worse than both attention models in at least 2 of 3 seeds (validation mse)", "at": "2026-12-02T00:06:22+0530"}

@@ -1,0 +1,9 @@
+{
+ "slug": "study-093",
+ "institution": "University of California, Los Angeles",
+ "area": "graph learning: neural graph similarity search with SimGNN",
+ "accent": "#ba5e5e",
+ "type_pairing": "Baskerville headings / Avenir Next text and controls / Menlo atom letters, graph ids and figures (system stacks)",
+ "archetype": "lab notebook split: question, paper result and our finding beside one saved validation pair drawn as two molecules, then the paper half beside our half under setting-named headings, then a pair bench with pair list, evidence sheet, compare picker, step-through and export, one nine-run validation mse chart, then closed disclosures",
+ "signature": "edit tally: a row of ink strokes, one per edit operation in a pair's exact graph edit distance, drawn under the two skeletal molecules"
+}

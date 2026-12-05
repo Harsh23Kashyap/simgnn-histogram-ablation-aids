@@ -1,0 +1,268 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/labels-v1/labels.jsonl": "649f301e9d58b59aa97bc2a0012fc6d2612d1d2e33b960250e834cc147b198ad",
+  "results/labels-v1/labels-summary.json": "ae8deb9ee59cb403f84cb01ce44e14650b2b9c751263b3d4801409965a88cce6",
+  "results/train-v1-s0/predictions.jsonl": "18554f7d0daf7da5b59b9fb1a063b4c896b932d11971eaaf625ca675c183f987",
+  "results/train-v1-s0/progress.jsonl": "faec7c36b075d8f554db0537bb38d83219b6d751ca434322478553a8517066f1",
+  "results/train-v1-s1/predictions.jsonl": "f17dcb57ea00a32b8911a8c8b2dbeb17b170d4a7ca141b3099efdf054602d7b3",
+  "results/train-v1-s1/progress.jsonl": "dacba8e77da9fc4e34b8e187056eaf2bae3f7f8e8c4888d19de3e73515e3e501",
+  "results/train-v1-s2/predictions.jsonl": "bde1cc2e01ca084626ad9b25037b4675608618d94c32d6c53026ebbc5429d88a",
+  "results/train-v1-s2/progress.jsonl": "1c1ad9597cd811f51cc6dbb356e1cebfeb93745c634433a79155466febb28a19"
+ },
+ "dataset": {
+  "path": "cache/datasets/simgnn-aids-old/AIDS_old.zip",
+  "sha256": "2aedfb4d39c0d61d86b882f15623518c55e044b4a09171c3bfd081e052e2bcc0"
+ },
+ "checks": [
+  {
+   "name": "graph count",
+   "ok": true,
+   "detail": "779 graphs with 1 to 10 nodes; summary 779; reported 779"
+  },
+  {
+   "name": "pair count",
+   "ok": true,
+   "detail": "2700 label rows"
+  },
+  {
+   "name": "train pairs and timeouts",
+   "ok": true,
+   "detail": "1500 pairs, 41 timeouts"
+  },
+  {
+   "name": "val pairs and timeouts",
+   "ok": true,
+   "detail": "200 pairs, 7 timeouts"
+  },
+  {
+   "name": "test pairs and timeouts",
+   "ok": true,
+   "detail": "1000 pairs, 25 timeouts"
+  },
+  {
+   "name": "total timeouts under 10%",
+   "ok": true,
+   "detail": "73 of 2700"
+  },
+  {
+   "name": "timeouts hit the 60 s limit",
+   "ok": true,
+   "detail": "null GED only at >= 60 s"
+  },
+  {
+   "name": "node counts match the dataset",
+   "ok": true,
+   "detail": "0 rows disagree with GXL node counts"
+  },
+  {
+   "name": "split disjointness",
+   "ok": true,
+   "detail": "train graphs 466, val queries 108, test queries 100; no partner is a val or test query: True"
+  },
+  {
+   "name": "test cohort shape",
+   "ok": true,
+   "detail": "100 queries"
+  },
+  {
+   "name": "no duplicate validation or test pairs",
+   "ok": true,
+   "detail": "0 duplicates in validation and test; training pairs are sampled with replacement and repeat 10 of 1500 times (PROTOCOL.md does not require unique training pairs)"
+  },
+  {
+   "name": "GED bounds",
+   "ok": true,
+   "detail": "GED integer and at least the node-count difference"
+  },
+  {
+   "name": "kept validation and test pairs",
+   "ok": true,
+   "detail": "193 validation, 975 test"
+  },
+  {
+   "name": "seed 0 full: membership, order and similarity",
+   "ok": true,
+   "detail": "975 rows against 975 kept test pairs; sim = exp(-GED / mean node count)"
+  },
+  {
+   "name": "seed 0 full: prediction range",
+   "ok": true,
+   "detail": "sigmoid output"
+  },
+  {
+   "name": "seed 0 s1: membership, order and similarity",
+   "ok": true,
+   "detail": "975 rows against 975 kept test pairs; sim = exp(-GED / mean node count)"
+  },
+  {
+   "name": "seed 0 s1: prediction range",
+   "ok": true,
+   "detail": "sigmoid output"
+  },
+  {
+   "name": "seed 0 mean: membership, order and similarity",
+   "ok": true,
+   "detail": "975 rows against 975 kept test pairs; sim = exp(-GED / mean node count)"
+  },
+  {
+   "name": "seed 0 mean: prediction range",
+   "ok": true,
+   "detail": "sigmoid output"
+  },
+  {
+   "name": "seed 0: no rows from other seeds",
+   "ok": true,
+   "detail": "2925 rows"
+  },
+  {
+   "name": "seed 0: validation mse matches AMENDMENT-1 table",
+   "ok": true,
+   "detail": "full 14.4713, s1 5.9800, mean 8.6162"
+  },
+  {
+   "name": "seed 0: head weight norms match",
+   "ok": true,
+   "detail": "hist 1.7074, ntn 1.5649"
+  },
+  {
+   "name": "seed 1 full: membership, order and similarity",
+   "ok": true,
+   "detail": "975 rows against 975 kept test pairs; sim = exp(-GED / mean node count)"
+  },
+  {
+   "name": "seed 1 full: prediction range",
+   "ok": true,
+   "detail": "sigmoid output"
+  },
+  {
+   "name": "seed 1 s1: membership, order and similarity",
+   "ok": true,
+   "detail": "975 rows against 975 kept test pairs; sim = exp(-GED / mean node count)"
+  },
+  {
+   "name": "seed 1 s1: prediction range",
+   "ok": true,
+   "detail": "sigmoid output"
+  },
+  {
+   "name": "seed 1 mean: membership, order and similarity",
+   "ok": true,
+   "detail": "975 rows against 975 kept test pairs; sim = exp(-GED / mean node count)"
+  },
+  {
+   "name": "seed 1 mean: prediction range",
+   "ok": true,
+   "detail": "sigmoid output"
+  },
+  {
+   "name": "seed 1: no rows from other seeds",
+   "ok": true,
+   "detail": "2925 rows"
+  },
+  {
+   "name": "seed 1: validation mse matches AMENDMENT-1 table",
+   "ok": true,
+   "detail": "full 4.3374, s1 5.1683, mean 7.0407"
+  },
+  {
+   "name": "seed 1: head weight norms match",
+   "ok": true,
+   "detail": "hist 3.3711, ntn 1.8012"
+  },
+  {
+   "name": "seed 2 full: membership, order and similarity",
+   "ok": true,
+   "detail": "975 rows against 975 kept test pairs; sim = exp(-GED / mean node count)"
+  },
+  {
+   "name": "seed 2 full: prediction range",
+   "ok": true,
+   "detail": "sigmoid output"
+  },
+  {
+   "name": "seed 2 s1: membership, order and similarity",
+   "ok": true,
+   "detail": "975 rows against 975 kept test pairs; sim = exp(-GED / mean node count)"
+  },
+  {
+   "name": "seed 2 s1: prediction range",
+   "ok": true,
+   "detail": "sigmoid output"
+  },
+  {
+   "name": "seed 2 mean: membership, order and similarity",
+   "ok": true,
+   "detail": "975 rows against 975 kept test pairs; sim = exp(-GED / mean node count)"
+  },
+  {
+   "name": "seed 2 mean: prediction range",
+   "ok": true,
+   "detail": "sigmoid output"
+  },
+  {
+   "name": "seed 2: no rows from other seeds",
+   "ok": true,
+   "detail": "2925 rows"
+  },
+  {
+   "name": "seed 2: validation mse matches AMENDMENT-1 table",
+   "ok": true,
+   "detail": "full 5.0867, s1 14.5282, mean 8.6554"
+  },
+  {
+   "name": "seed 2: head weight norms match",
+   "ok": true,
+   "detail": "hist 2.8627, ntn 2.0435"
+  },
+  {
+   "name": "ordering check (SimpleMean worse than both attention models)",
+   "ok": true,
+   "detail": "1 of 3 seeds pass; rule needs 2 of 3, so the sealed run stops"
+  },
+  {
+   "name": "dataset sha256 matches PROTOCOL.md",
+   "ok": true,
+   "detail": "2aedfb4d39c0d61d86b882f15623518c55e044b4a09171c3bfd081e052e2bcc0"
+  },
+  {
+   "name": "exact GED spot check",
+   "ok": true,
+   "detail": "15 of 15 fastest pairs recomputed exactly; mismatches []"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two prediction rows",
+   "rejected": true
+  },
+  {
+   "name": "change one test similarity score",
+   "rejected": true
+  },
+  {
+   "name": "change one validation mse score",
+   "rejected": true
+  },
+  {
+   "name": "drop one pair from s1 membership",
+   "rejected": true
+  },
+  {
+   "name": "flip one test pair split label to train",
+   "rejected": true
+  },
+  {
+   "name": "change one test GED label",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": null,
+  "primary_endpoint_status": "not computed: the sealed ordering check stops the run before analysis (1 of 3 seeds pass, 2 needed); test mse was not aggregated",
+  "ordering_seeds_passing": 1,
+  "decision_category": "stop (ordering check failed)"
+ },
+ "passed": true
+}

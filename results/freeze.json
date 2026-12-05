@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T23:10:28+0530",
+ "files": {
+  "PROTOCOL.md": "f52eb0c4e420e23cd045fb26809edab315ba400352e1f28e2b041403e4ebe3c4",
+  "environment/pyproject.toml": "0e45a85af07f48d3813ceb39eaf0a28b12c91f69bae1e6263871da4d9ff16278",
+  "environment/uv.lock": "eda8a67a34750a7f1bd5925ccc66f8e620c6e0e13290fb0cc28828065b428353",
+  "scripts/analyze.py": "91392fff9039d2aa49d8b60b7d8f17a9a0105a841cec579ff2e7087b9c55356e",
+  "scripts/common.py": "cfc4b3d74c147559fd564c99431c30711dc44f8372b43ba5ea0377c5acfe561c",
+  "scripts/make_labels.py": "b9dfeea37d5906eae4a0f70709519d7f82abae411e3fb6ea257c5ec3c098bcb0",
+  "scripts/train_eval.py": "33ea17f324216778b31fee3a433d17272e2eff5647b9f38c73a9392ff6da16be",
+  "src/data.py": "e1931d32507fbbacbf755937aefa949e25e9eddf9276d719bdbac08dc5bc27a3",
+  "src/model.py": "3d8423775df802124bccc071dee8350765d76295107319184854137abc6c6683",
+  "tests/test_core.py": "e6ead4fae311151584784bf4b17750b782c0bac955430d067fd07f4c417970af"
+ }
+}

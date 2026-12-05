@@ -1,0 +1,15 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-093-bench"],
+  "steps": [
+    {"name": "choose pair A", "actions": [{"select": ["#pair-a", "5"]}], "expect": [{"text": ["#evidence-a", "Exact GED"]}, {"text": ["#compare", "edits"]}]},
+    {"name": "choose pair B to compare", "actions": [{"select": ["#pair-b", "12"]}], "expect": [{"text": ["#compare", "pair A|Both pairs"]}]},
+    {"name": "open evidence", "actions": [{"click": "details:nth-of-type(3) summary"}], "expect": [{"visible": "#evidence-list li"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

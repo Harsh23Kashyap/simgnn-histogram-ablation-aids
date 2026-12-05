@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>SimGNN graph similarity, an independent local study</title>
+  <meta name="description" content="What SimGNN set out to do, what our local reimplementation measured, and a bench of real molecule pairs with exact graph edit distance labels.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="wordmark">SimGNN, an independent study</p>
+    <nav aria-label="Sections">
+      <a href="#paper">Paper</a>
+      <a href="#study">Our study</a>
+      <a href="#bench">Pair bench</a>
+    </nav>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded, so nothing on this page can be shown. Check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="hero" aria-labelledby="q">
+        <div class="hero-text">
+          <h1 id="q">Can a neural network score how alike two molecules are without solving their edit distance?</h1>
+          <p class="lede">Graph edit distance counts the fewest node and edge insertions, deletions and relabellings that turn one graph into another. Computing it exactly is slow even for small molecules. SimGNN, from Wei Wang's group at UCLA, trains a network to predict a similarity score derived from it.</p>
+          <dl class="pair-list facts">
+            <dt>The paper reports</dt><dd data-claim="C8"></dd>
+            <dt>Our local run</dt><dd data-claim="C2"></dd>
+          </dl>
+          <p><a class="action" href="#bench">Open the pair bench</a></p>
+        </div>
+        <figure class="hero-pair" aria-labelledby="saved-cap">
+          <div class="mol-row" id="saved-mols"></div>
+          <div class="tally" id="saved-tally" aria-hidden="true"></div>
+          <figcaption id="saved-cap"></figcaption>
+        </figure>
+      </section>
+
+      <div class="halves">
+        <section id="paper" class="half" aria-labelledby="paper-h">
+          <h2 id="paper-h">The paper: SimGNN on AIDS700nef, as reported</h2>
+          <h3>What it set out to do</h3>
+          <p>Replace exact graph edit distance in similarity search with a learned function that is fast to evaluate and keeps the ranking of pairs close to the exact one.</p>
+          <h3>Method in plain terms</h3>
+          <p>A graph convolutional network turns each node into a vector. An attention step weighs the nodes and pools them into one vector per graph; a neural tensor network compares the two graph vectors. A second path builds a histogram of all node to node similarity scores, so fine detail lost in pooling can still count. A small network maps both to one score, trained against the exact similarity exp(minus GED over the mean node count).</p>
+          <h3>Reported test error on AIDS</h3>
+          <p data-claim="C8"></p>
+        </section>
+
+        <section id="study" class="half" aria-labelledby="study-h">
+          <h2 id="study-h">Our study: our own SimGNN code on IAM AIDS, with locally computed edit distances</h2>
+          <h3>How our setup differs</h3>
+          <p data-claim="C9"></p>
+          <p data-claim="C5"></p>
+          <h3>Our extension, planned: does the histogram path help across seeds?</h3>
+          <p>The paper reports one run per model. We planned to train the full model and the same model without the histogram path over several seeds and compare their test error.</p>
+          <p data-claim="C1"></p>
+          <h3>Our ordering check, under our setup</h3>
+          <p data-claim="C2"></p>
+          <p data-claim="C4"></p>
+          <h3>How we checked our own run</h3>
+          <p data-claim="C6"></p>
+          <p data-claim="C7"></p>
+          <h3>What is still unrun</h3>
+          <p data-claim="C10"></p>
+        </section>
+      </div>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h">
+        <h2 id="bench-h">Pair bench: validation molecule pairs from our labels</h2>
+        <p class="note">Every pair here is a kept validation pair from our sampled labels, drawn from the atom coordinates in its own IAM AIDS file. Pick a pair, read its evidence, pick a second pair to compare, then export the comparison. The export carries the data hash and claim ids, and the bundled checker recomputes each similarity from the sealed labels.</p>
+        <div class="bench-controls">
+          <label for="pair-a">Pair A</label>
+          <select id="pair-a"></select>
+          <label for="pair-b">Pair B, to compare</label>
+          <select id="pair-b"></select>
+        </div>
+        <div class="bench-grid">
+          <article class="sheet" aria-labelledby="a-h">
+            <h3 id="a-h">Pair A</h3>
+            <div class="mol-row" id="a-mols"></div>
+            <div class="tally" id="a-tally" aria-hidden="true"></div>
+            <dl class="pair-list" id="evidence-a"></dl>
+            <div class="play">
+              <button id="play" type="button">Step through the edits</button>
+              <button id="pause" type="button">Pause</button>
+              <button id="reset" type="button">Reset</button>
+              <p id="playstate" aria-live="polite">paused</p>
+            </div>
+          </article>
+          <article class="sheet" aria-labelledby="b-h">
+            <h3 id="b-h">Pair B</h3>
+            <div class="mol-row" id="b-mols"></div>
+            <div class="tally" id="b-tally" aria-hidden="true"></div>
+            <dl class="pair-list" id="evidence-b"></dl>
+          </article>
+        </div>
+        <p id="compare" class="compare" aria-live="polite"></p>
+        <button id="export" type="button" class="action">Export this comparison</button>
+      </section>
+
+      <section class="chart" aria-labelledby="chart-h">
+        <h2 id="chart-h">Validation error in our run, by seed and model</h2>
+        <p class="note">Validation mean squared error, lower is better. The ordering check asked whether SimpleMean, which has no attention, is worse than both attention models in most seeds.</p>
+        <ul class="legend">
+          <li><span class="key full"></span>SimGNN full (attention and histogram)</li>
+          <li><span class="key s1"></span>No histogram, values below the dot</li>
+          <li><span class="key mean"></span>SimpleMean, no attention</li>
+        </ul>
+        <div class="scroll-region" role="region" aria-label="Validation error chart" tabindex="0">
+          <svg id="mse-chart" role="img" aria-labelledby="chart-desc" viewBox="0 0 640 260"></svg>
+        </div>
+        <p id="chart-desc" class="note" data-claim="C3"></p>
+      </section>
+
+      <section class="more" aria-label="Details">
+        <details>
+          <summary>Methods</summary>
+          <p>We reimplemented SimGNN in PyTorch and PyTorch Geometric. Exact GED comes from networkx with unit costs, node labels as atom symbols and edge labels ignored, with a time limit per pair. Pairs that hit the limit are dropped. The protocol, the code and the lockfile were sealed before any training run.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>Our numbers are not the paper's setting: different graph set, sampled pairs rather than all pairs, fewer training iterations and several seeds. No test error was read, so nothing here says whether the paper's numbers hold or not. The cause of the two high attention runs was not diagnosed.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <ul id="evidence-list" class="claims"></ul>
+        </details>
+        <details>
+          <summary>Sources and licences</summary>
+          <ul>
+            <li>SimGNN: A Neural Network Approach to Fast Graph Similarity Computation, Bai, Ding, Bian, Chen, Sun and Wang, WSDM, <a href="https://arxiv.org/abs/1808.05689">arXiv</a>.</li>
+            <li>IAM AIDS graphs from the authors' public dataset folder; IAM Graph Database terms, free for non-commercial research, cite Riesen and Bunke.</li>
+            <li>PyTorch Geometric, MIT licence. The original SimGNN code has no licence file, so none of it was used.</li>
+            <li>Design review follows the unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of SimGNN: A Neural Network Approach to Fast Graph Similarity Computation; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

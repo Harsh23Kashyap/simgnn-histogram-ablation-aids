@@ -1,0 +1,10 @@
+# Sources
+
+- SimGNN paper, arXiv 1808.05689v4 (WSDM 2019, DOI 10.1145/3289600.3290967), https://arxiv.org/abs/1808.05689. PDF sha256 bc905ed9ce982ec877f64ed0f5de577d707372e85f0500eaf04f37a7ac93a2b7. Read for the method, settings and Table 3 numbers.
+- Original SimGNN code, https://github.com/yunshengb/SimGNN, commit 2abc5a367e7ac0a5779d1979cbb510c53a4a15f9. No license file. Only the README was read (dataset list and dependencies); no code copied.
+- PyTorch Geometric, https://github.com/pyg-team/pytorch_geometric, commit d1f2f8642387b6e0563d6aee227c39130746c738, MIT license. Planned base for the reimplementation; `torch_geometric/datasets/ged_dataset.py` read for the AIDS700nef loader.
+- AIDS700nef dataset, distributed by the SimGNN authors through the Google Drive links in their README and in PyG `GEDDataset`. No license file found. Origin: NCI/NIH Developmental Therapeutics Program AIDS Antiviral Screen data, https://wiki.nci.nih.gov/display/NCIDTPdata/AIDS+Antiviral+Screen+Data (cited in the paper, footnote 3).
+- EAST paper, arXiv 2503.23913v1, https://arxiv.org/abs/2503.23913. Abstract and author list only; used for the selection decision.
+- CSR-Bench paper, arXiv 2502.06111v2, https://arxiv.org/abs/2502.06111. Abstract and author list only; used for the selection decision.
+- Wei Wang home page, https://web.cs.ucla.edu/~weiwang/, and software page, https://web.cs.ucla.edu/~weiwang/software.html, checked 2026-12-01; used for title, affiliation and the code listing.
+- IAM AIDS graphs, `AIDS_old.zip` in the SimGNN authors' public dataset folder https://drive.google.com/drive/folders/1lY3pqpnUAK0H9Tgjyh7tlMVYy0gYPthC (Drive file id 1zDssIri0VBiBr88jEL2pF4yfq32QGm9m), sha256 2aedfb4d39c0d61d86b882f15623518c55e044b4a09171c3bfd081e052e2bcc0, downloaded 2026-12-01. Its README.txt states the IAM Graph Database terms: free for non-commercial research, cite K. Riesen and H. Bunke, IAM Graph Database Repository, SSPR 2008. Used because the AIDS700nef GED pickle returned HTTP 404.

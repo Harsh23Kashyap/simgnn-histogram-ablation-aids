@@ -1,0 +1,3 @@
+{"seed": 0, "mode": "full", "val_mse": 0.014471271443387817, "ntn_weight_norm": 1.5648809671401978, "hist_weight_norm": 1.707375407218933}
+{"seed": 0, "mode": "s1", "val_mse": 0.005979987522555269, "ntn_weight_norm": 2.3631644248962402}
+{"seed": 0, "mode": "mean", "val_mse": 0.008616207658724461, "ntn_weight_norm": 2.4616456031799316}

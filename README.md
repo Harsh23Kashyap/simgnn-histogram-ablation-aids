@@ -1,5 +1,7 @@
 # SimGNN histogram ablation on IAM AIDS
 
+[Study website](https://harsh23kashyap.github.io/simgnn-histogram-ablation-aids/)
+
 A local reimplementation of SimGNN (Bai et al., WSDM 2019, arXiv 1808.05689) that asks one question: on AIDS graphs, how much does the pairwise node histogram lower test mse compared with the same model without it (the paper's AttLearnableGC)?
 
 ## Finding
